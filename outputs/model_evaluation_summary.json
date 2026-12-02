@@ -1,0 +1,62 @@
+{
+  "test_size": 88167,
+  "train_size": 352665,
+  "models": {
+    "logistic_regression": {
+      "model_name": "Logistic Regression",
+      "accuracy": 0.8934,
+      "precision": 0.9234,
+      "recall": 0.8854,
+      "f1_score": 0.904,
+      "roc_auc": 0.959,
+      "confusion_matrix": [
+        [
+          34494,
+          3673
+        ],
+        [
+          5730,
+          44270
+        ]
+      ]
+    },
+    "xgboost": {
+      "model_name": "XGBoost Classifier",
+      "accuracy": 0.9996,
+      "precision": 1.0,
+      "recall": 0.9993,
+      "f1_score": 0.9997,
+      "roc_auc": 1.0,
+      "confusion_matrix": [
+        [
+          38167,
+          0
+        ],
+        [
+          34,
+          49966
+        ]
+      ]
+    }
+  },
+  "production_model": "xgboost",
+  "feature_importances": {
+    "Total Spend": 0.236616,
+    "Support Calls": 0.205096,
+    "Contract Length_Monthly": 0.171929,
+    "Payment Delay": 0.150394,
+    "Age": 0.074662,
+    "Gender_Male": 0.073158,
+    "Last Interaction": 0.042969,
+    "Subscription Type_Premium": 0.016765,
+    "Tenure": 0.011607,
+    "Subscription Type_Standard": 0.007812,
+    "Usage Frequency": 0.005061,
+    "Contract Length_Quarterly": 0.00393
+  },
+  "risk_category_distribution": {
+    "High Risk": 249445,
+    "Low Risk": 190901,
+    "Medium Risk": 486
+  }
+}

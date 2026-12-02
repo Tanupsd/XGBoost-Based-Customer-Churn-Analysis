@@ -50,3 +50,6 @@ NUMERICAL_FEATURES = [
 # Risk Category Thresholds
 LOW_RISK_THRESHOLD = 0.35
 HIGH_RISK_THRESHOLD = 0.70
+
+# Saved model artifact for the prediction app
+MODEL_ARTIFACT_PATH = PROJECT_ROOT / "models" / "xgboost_pipeline.joblib"

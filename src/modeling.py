@@ -5,6 +5,7 @@ evaluates test-set performance, extracts feature importance, and assigns risk ti
 """
 import json
 import logging
+import joblib
 
 import numpy as np
 import pandas as pd
@@ -38,6 +39,7 @@ try:
         MODEL_METRICS_PATH,
         LOW_RISK_THRESHOLD,
         HIGH_RISK_THRESHOLD,
+        MODEL_ARTIFACT_PATH,
     )
 except ImportError:
     from config import (
@@ -48,6 +50,7 @@ except ImportError:
         MODEL_METRICS_PATH,
         LOW_RISK_THRESHOLD,
         HIGH_RISK_THRESHOLD,
+        MODEL_ARTIFACT_PATH,
     )
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
@@ -162,6 +165,11 @@ def train_and_evaluate_models(
         ]
     )
     xgb_pipeline.fit(X_train, y_train)
+    MODEL_ARTIFACT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    joblib.dump(xgb_pipeline, MODEL_ARTIFACT_PATH)
+
+    logger.info("Saved XGBoost pipeline to: %s", MODEL_ARTIFACT_PATH)
+    
     xgb_preds = xgb_pipeline.predict(X_test)
     xgb_probs = xgb_pipeline.predict_proba(X_test)[:, 1]
     xgb_metrics = _calculate_metrics("XGBoost Classifier", y_test, xgb_preds, xgb_probs)

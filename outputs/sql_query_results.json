@@ -196,27 +196,27 @@
   "risk_category_summary": [
     {
       "risk_category": "High Risk",
-      "customer_count": 245919,
-      "revenue_exposed": 132258786.14,
-      "avg_spend": 537.81,
-      "avg_churn_prob_pct": 98.58,
+      "customer_count": 249445,
+      "revenue_exposed": 134915443.02,
+      "avg_spend": 540.86,
+      "avg_churn_prob_pct": 99.79,
       "actual_churn_rate_pct": 100.0
     },
     {
       "risk_category": "Medium Risk",
-      "customer_count": 3339,
-      "revenue_exposed": 2503088.29,
-      "avg_spend": 749.65,
-      "avg_churn_prob_pct": 51.35,
-      "actual_churn_rate_pct": 99.88
+      "customer_count": 486,
+      "revenue_exposed": 360434.3,
+      "avg_spend": 741.63,
+      "avg_churn_prob_pct": 58.03,
+      "actual_churn_rate_pct": 100.0
     },
     {
       "risk_category": "Low Risk",
-      "customer_count": 191574,
-      "revenue_exposed": 143674768.29,
-      "avg_spend": 749.97,
-      "avg_churn_prob_pct": 3.05,
-      "actual_churn_rate_pct": 0.39
+      "customer_count": 190901,
+      "revenue_exposed": 143160765.4,
+      "avg_spend": 749.92,
+      "avg_churn_prob_pct": 0.42,
+      "actual_churn_rate_pct": 0.04
     }
   ],
   "top_at_risk_vip_customers": [
@@ -281,6 +281,30 @@
       "churn_probability": 1.0
     },
     {
+      "CustomerID": 12164,
+      "Age": 58.0,
+      "Gender": "Male",
+      "Subscription Type": "Premium",
+      "Contract Length": "Quarterly",
+      "Tenure": 4.0,
+      "Total Spend": 1000.0,
+      "Support Calls": 5.0,
+      "Payment Delay": 21.0,
+      "churn_probability": 1.0
+    },
+    {
+      "CustomerID": 12657,
+      "Age": 64.0,
+      "Gender": "Female",
+      "Subscription Type": "Basic",
+      "Contract Length": "Quarterly",
+      "Tenure": 57.0,
+      "Total Spend": 1000.0,
+      "Support Calls": 5.0,
+      "Payment Delay": 1.0,
+      "churn_probability": 1.0
+    },
+    {
       "CustomerID": 13007,
       "Age": 21.0,
       "Gender": "Female",
@@ -305,39 +329,15 @@
       "churn_probability": 1.0
     },
     {
-      "CustomerID": 33438,
-      "Age": 48.0,
-      "Gender": "Female",
-      "Subscription Type": "Premium",
-      "Contract Length": "Monthly",
-      "Tenure": 12.0,
-      "Total Spend": 1000.0,
-      "Support Calls": 7.0,
-      "Payment Delay": 1.0,
-      "churn_probability": 1.0
-    },
-    {
-      "CustomerID": 39452,
-      "Age": 46.0,
+      "CustomerID": 31112,
+      "Age": 36.0,
       "Gender": "Male",
-      "Subscription Type": "Premium",
-      "Contract Length": "Quarterly",
-      "Tenure": 36.0,
-      "Total Spend": 1000.0,
-      "Support Calls": 6.0,
-      "Payment Delay": 29.0,
-      "churn_probability": 1.0
-    },
-    {
-      "CustomerID": 41188,
-      "Age": 48.0,
-      "Gender": "Female",
       "Subscription Type": "Basic",
       "Contract Length": "Monthly",
-      "Tenure": 49.0,
+      "Tenure": 57.0,
       "Total Spend": 1000.0,
       "Support Calls": 5.0,
-      "Payment Delay": 4.0,
+      "Payment Delay": 10.0,
       "churn_probability": 1.0
     }
   ]
