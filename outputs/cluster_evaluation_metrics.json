@@ -1,0 +1,37 @@
+{
+  "2": {
+    "k": 2,
+    "inertia": 1783748.27,
+    "silhouette_score": 0.206
+  },
+  "3": {
+    "k": 3,
+    "inertia": 1556196.87,
+    "silhouette_score": 0.1655
+  },
+  "4": {
+    "k": 4,
+    "inertia": 1402166.81,
+    "silhouette_score": 0.1625
+  },
+  "5": {
+    "k": 5,
+    "inertia": 1275255.95,
+    "silhouette_score": 0.1679
+  },
+  "6": {
+    "k": 6,
+    "inertia": 1172859.37,
+    "silhouette_score": 0.1775
+  },
+  "7": {
+    "k": 7,
+    "inertia": 1101189.1,
+    "silhouette_score": 0.1655
+  },
+  "8": {
+    "k": 8,
+    "inertia": 1048015.34,
+    "silhouette_score": 0.1616
+  }
+}

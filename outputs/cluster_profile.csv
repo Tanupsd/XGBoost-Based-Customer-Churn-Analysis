@@ -1,0 +1,5 @@
+cluster,cluster_name,customer_count,percentage_of_total,average_tenure,average_usage_frequency,average_support_calls,average_payment_delay,average_total_spend,churn_rate
+0,Early-Tenure Mainstream,119149,27.03,12.69,16.98,2.34,11.06,710.84,41.75
+1,High-Engagement Power Users,102254,23.2,43.46,23.69,2.44,11.15,702.85,40.59
+2,High-Friction Distress / Churn Risk,114610,26.0,29.07,15.24,7.04,18.18,420.98,99.74
+3,Loyal Low-Usage Casuals,104819,23.78,42.84,7.4,2.43,11.2,702.38,42.39

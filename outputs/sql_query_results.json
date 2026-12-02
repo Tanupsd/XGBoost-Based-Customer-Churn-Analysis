@@ -1,0 +1,344 @@
+{
+  "executive_summary": [
+    {
+      "total_customers": 440832,
+      "total_customer_spend": 278436642.72,
+      "avg_total_spend": 631.62,
+      "avg_tenure_months": 31.26,
+      "avg_usage_frequency": 15.81,
+      "avg_support_calls": 3.6,
+      "avg_payment_delay_days": 12.97,
+      "avg_age": 39.37,
+      "overall_churn_rate_pct": 56.71
+    }
+  ],
+  "subscription_performance": [
+    {
+      "Subscription Type": "Standard",
+      "customers": 149128,
+      "customer_pct": 33.83,
+      "avg_total_spend": 633.13,
+      "avg_usage_frequency": 15.8,
+      "churn_rate_pct": 56.07
+    },
+    {
+      "Subscription Type": "Premium",
+      "customers": 148678,
+      "customer_pct": 33.73,
+      "avg_total_spend": 632.93,
+      "avg_usage_frequency": 15.81,
+      "churn_rate_pct": 55.94
+    },
+    {
+      "Subscription Type": "Basic",
+      "customers": 143026,
+      "customer_pct": 32.44,
+      "avg_total_spend": 628.67,
+      "avg_usage_frequency": 15.81,
+      "churn_rate_pct": 58.18
+    }
+  ],
+  "contract_vulnerability": [
+    {
+      "Contract Length": "Monthly",
+      "customers": 87104,
+      "avg_support_calls": 4.99,
+      "avg_payment_delay": 15.01,
+      "avg_total_spend": 550.62,
+      "churn_rate_pct": 100.0
+    },
+    {
+      "Contract Length": "Annual",
+      "customers": 177198,
+      "avg_support_calls": 3.26,
+      "avg_payment_delay": 12.47,
+      "avg_total_spend": 651.7,
+      "churn_rate_pct": 46.08
+    },
+    {
+      "Contract Length": "Quarterly",
+      "customers": 176530,
+      "avg_support_calls": 3.27,
+      "avg_payment_delay": 12.46,
+      "avg_total_spend": 651.43,
+      "churn_rate_pct": 46.03
+    }
+  ],
+  "support_friction_threshold": [
+    {
+      "Support Calls": 0.0,
+      "customer_count": 69875,
+      "avg_payment_delay": 11.73,
+      "avg_total_spend": 680.23,
+      "churn_rate_pct": 30.28
+    },
+    {
+      "Support Calls": 1.0,
+      "customer_count": 69476,
+      "avg_payment_delay": 11.75,
+      "avg_total_spend": 681.77,
+      "churn_rate_pct": 30.36
+    },
+    {
+      "Support Calls": 2.0,
+      "customer_count": 66571,
+      "avg_payment_delay": 11.76,
+      "avg_total_spend": 679.1,
+      "churn_rate_pct": 31.55
+    },
+    {
+      "Support Calls": 3.0,
+      "customer_count": 52729,
+      "avg_payment_delay": 12.22,
+      "avg_total_spend": 660.31,
+      "churn_rate_pct": 41.64
+    },
+    {
+      "Support Calls": 4.0,
+      "customer_count": 38750,
+      "avg_payment_delay": 13.07,
+      "avg_total_spend": 627.42,
+      "churn_rate_pct": 58.5
+    },
+    {
+      "Support Calls": 5.0,
+      "customer_count": 24918,
+      "avg_payment_delay": 14.77,
+      "avg_total_spend": 561.96,
+      "churn_rate_pct": 94.71
+    },
+    {
+      "Support Calls": 6.0,
+      "customer_count": 23554,
+      "avg_payment_delay": 14.95,
+      "avg_total_spend": 549.23,
+      "churn_rate_pct": 100.0
+    },
+    {
+      "Support Calls": 7.0,
+      "customer_count": 23870,
+      "avg_payment_delay": 14.95,
+      "avg_total_spend": 550.46,
+      "churn_rate_pct": 100.0
+    },
+    {
+      "Support Calls": 8.0,
+      "customer_count": 23559,
+      "avg_payment_delay": 15.04,
+      "avg_total_spend": 550.98,
+      "churn_rate_pct": 100.0
+    },
+    {
+      "Support Calls": 9.0,
+      "customer_count": 23630,
+      "avg_payment_delay": 15.06,
+      "avg_total_spend": 548.69,
+      "churn_rate_pct": 100.0
+    },
+    {
+      "Support Calls": 10.0,
+      "customer_count": 23900,
+      "avg_payment_delay": 15.03,
+      "avg_total_spend": 551.28,
+      "churn_rate_pct": 100.0
+    }
+  ],
+  "cluster_profiles": [
+    {
+      "customer_cluster": 0,
+      "cluster_name": "Early-Tenure Mainstream",
+      "customer_count": 119149,
+      "pct_of_base": 27.03,
+      "avg_tenure": 12.69,
+      "avg_usage_frequency": 16.98,
+      "avg_support_calls": 2.34,
+      "avg_payment_delay": 11.06,
+      "avg_total_spend": 710.84,
+      "churn_rate_pct": 41.75
+    },
+    {
+      "customer_cluster": 1,
+      "cluster_name": "High-Engagement Power Users",
+      "customer_count": 102254,
+      "pct_of_base": 23.2,
+      "avg_tenure": 43.46,
+      "avg_usage_frequency": 23.69,
+      "avg_support_calls": 2.44,
+      "avg_payment_delay": 11.15,
+      "avg_total_spend": 702.85,
+      "churn_rate_pct": 40.59
+    },
+    {
+      "customer_cluster": 2,
+      "cluster_name": "High-Friction Distress / Churn Risk",
+      "customer_count": 114610,
+      "pct_of_base": 26.0,
+      "avg_tenure": 29.07,
+      "avg_usage_frequency": 15.24,
+      "avg_support_calls": 7.04,
+      "avg_payment_delay": 18.18,
+      "avg_total_spend": 420.98,
+      "churn_rate_pct": 99.74
+    },
+    {
+      "customer_cluster": 3,
+      "cluster_name": "Loyal Low-Usage Casuals",
+      "customer_count": 104819,
+      "pct_of_base": 23.78,
+      "avg_tenure": 42.84,
+      "avg_usage_frequency": 7.4,
+      "avg_support_calls": 2.43,
+      "avg_payment_delay": 11.2,
+      "avg_total_spend": 702.38,
+      "churn_rate_pct": 42.39
+    }
+  ],
+  "risk_category_summary": [
+    {
+      "risk_category": "High Risk",
+      "customer_count": 245919,
+      "revenue_exposed": 132258786.14,
+      "avg_spend": 537.81,
+      "avg_churn_prob_pct": 98.58,
+      "actual_churn_rate_pct": 100.0
+    },
+    {
+      "risk_category": "Medium Risk",
+      "customer_count": 3339,
+      "revenue_exposed": 2503088.29,
+      "avg_spend": 749.65,
+      "avg_churn_prob_pct": 51.35,
+      "actual_churn_rate_pct": 99.88
+    },
+    {
+      "risk_category": "Low Risk",
+      "customer_count": 191574,
+      "revenue_exposed": 143674768.29,
+      "avg_spend": 749.97,
+      "avg_churn_prob_pct": 3.05,
+      "actual_churn_rate_pct": 0.39
+    }
+  ],
+  "top_at_risk_vip_customers": [
+    {
+      "CustomerID": 5598,
+      "Age": 32.0,
+      "Gender": "Female",
+      "Subscription Type": "Standard",
+      "Contract Length": "Quarterly",
+      "Tenure": 31.0,
+      "Total Spend": 1000.0,
+      "Support Calls": 8.0,
+      "Payment Delay": 11.0,
+      "churn_probability": 1.0
+    },
+    {
+      "CustomerID": 7813,
+      "Age": 43.0,
+      "Gender": "Male",
+      "Subscription Type": "Premium",
+      "Contract Length": "Monthly",
+      "Tenure": 11.0,
+      "Total Spend": 1000.0,
+      "Support Calls": 5.0,
+      "Payment Delay": 26.0,
+      "churn_probability": 1.0
+    },
+    {
+      "CustomerID": 9860,
+      "Age": 65.0,
+      "Gender": "Male",
+      "Subscription Type": "Premium",
+      "Contract Length": "Monthly",
+      "Tenure": 32.0,
+      "Total Spend": 1000.0,
+      "Support Calls": 3.0,
+      "Payment Delay": 6.0,
+      "churn_probability": 1.0
+    },
+    {
+      "CustomerID": 10597,
+      "Age": 54.0,
+      "Gender": "Female",
+      "Subscription Type": "Premium",
+      "Contract Length": "Monthly",
+      "Tenure": 10.0,
+      "Total Spend": 1000.0,
+      "Support Calls": 10.0,
+      "Payment Delay": 14.0,
+      "churn_probability": 1.0
+    },
+    {
+      "CustomerID": 11271,
+      "Age": 20.0,
+      "Gender": "Female",
+      "Subscription Type": "Premium",
+      "Contract Length": "Monthly",
+      "Tenure": 3.0,
+      "Total Spend": 1000.0,
+      "Support Calls": 7.0,
+      "Payment Delay": 8.0,
+      "churn_probability": 1.0
+    },
+    {
+      "CustomerID": 13007,
+      "Age": 21.0,
+      "Gender": "Female",
+      "Subscription Type": "Standard",
+      "Contract Length": "Quarterly",
+      "Tenure": 26.0,
+      "Total Spend": 1000.0,
+      "Support Calls": 6.0,
+      "Payment Delay": 30.0,
+      "churn_probability": 1.0
+    },
+    {
+      "CustomerID": 23552,
+      "Age": 53.0,
+      "Gender": "Female",
+      "Subscription Type": "Premium",
+      "Contract Length": "Annual",
+      "Tenure": 41.0,
+      "Total Spend": 1000.0,
+      "Support Calls": 10.0,
+      "Payment Delay": 25.0,
+      "churn_probability": 1.0
+    },
+    {
+      "CustomerID": 33438,
+      "Age": 48.0,
+      "Gender": "Female",
+      "Subscription Type": "Premium",
+      "Contract Length": "Monthly",
+      "Tenure": 12.0,
+      "Total Spend": 1000.0,
+      "Support Calls": 7.0,
+      "Payment Delay": 1.0,
+      "churn_probability": 1.0
+    },
+    {
+      "CustomerID": 39452,
+      "Age": 46.0,
+      "Gender": "Male",
+      "Subscription Type": "Premium",
+      "Contract Length": "Quarterly",
+      "Tenure": 36.0,
+      "Total Spend": 1000.0,
+      "Support Calls": 6.0,
+      "Payment Delay": 29.0,
+      "churn_probability": 1.0
+    },
+    {
+      "CustomerID": 41188,
+      "Age": 48.0,
+      "Gender": "Female",
+      "Subscription Type": "Basic",
+      "Contract Length": "Monthly",
+      "Tenure": 49.0,
+      "Total Spend": 1000.0,
+      "Support Calls": 5.0,
+      "Payment Delay": 4.0,
+      "churn_probability": 1.0
+    }
+  ]
+}

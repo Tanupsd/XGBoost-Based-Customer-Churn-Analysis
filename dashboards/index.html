@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Churn & Segmentation Analytics Platform</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .tab-btn.active {
+      border-bottom: 3px solid #3b82f6;
+      color: #1d4ed8;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen">
+  <!-- Top Navigation Bar -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16 items-center">
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 rounded-lg bg-blue-600 flex items-center justify-center text-white font-bold text-xl shadow-md">
+            CC
+          </div>
+          <div>
+            <h1 class="text-lg font-bold text-slate-900 leading-tight">Customer Churn & Behavioral Segmentation</h1>
+            <p class="text-xs text-slate-500">Enterprise Analytics • 440,832 Customers • K-Means (K=4) • ML Churn Engine</p>
+          </div>
+        </div>
+        <div class="flex items-center space-x-2">
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">
+            ● Dataset Verified: Zero Duplicates
+          </span>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+            Tableau Ready
+          </span>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex space-x-8 border-t border-slate-100 -mb-px overflow-x-auto text-sm">
+        <button onclick="switchTab('tab-exec')" id="btn-tab-exec" class="tab-btn active py-3 px-1 border-b-2 border-blue-600 text-blue-600 font-medium whitespace-nowrap">
+          1. Executive Overview
+        </button>
+        <button onclick="switchTab('tab-behavior')" id="btn-tab-behavior" class="tab-btn py-3 px-1 border-b-2 border-transparent text-slate-500 hover:text-slate-700 whitespace-nowrap">
+          2. Customer Behavior
+        </button>
+        <button onclick="switchTab('tab-segmentation')" id="btn-tab-segmentation" class="tab-btn py-3 px-1 border-b-2 border-transparent text-slate-500 hover:text-slate-700 whitespace-nowrap">
+          3. Segmentation & Churn Risk
+        </button>
+        <button onclick="switchTab('tab-models')" id="btn-tab-models" class="tab-btn py-3 px-1 border-b-2 border-transparent text-slate-500 hover:text-slate-700 whitespace-nowrap">
+          4. Machine Learning Models
+        </button>
+        <button onclick="switchTab('tab-sql')" id="btn-tab-sql" class="tab-btn py-3 px-1 border-b-2 border-transparent text-slate-500 hover:text-slate-700 whitespace-nowrap">
+          5. SQL Analytics Suite
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- ========================================================================= -->
+    <!-- TAB 1: EXECUTIVE OVERVIEW -->
+    <!-- ========================================================================= -->
+    <div id="tab-exec" class="tab-content block space-y-6">
+      <div class="flex justify-between items-center">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Executive KPI Overview</h2>
+          <p class="text-sm text-slate-500">Core operational and financial metrics calculated across all 440,832 verified accounts.</p>
+        </div>
+        <div class="text-xs text-slate-400 font-mono">Source: outputs/tableau_customer_data.csv</div>
+      </div>
+
+      <!-- 8 Executive Scorecards -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Total Customers</div>
+          <div class="text-2xl font-black text-slate-900 mt-1">440,832</div>
+          <div class="text-xs text-emerald-600 mt-1 font-medium">100% Verified Unique</div>
+        </div>
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Total Customer Spend</div>
+          <div class="text-2xl font-black text-blue-600 mt-1">$278.44M</div>
+          <div class="text-xs text-slate-500 mt-1">Enterprise Gross Revenue</div>
+        </div>
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Average Total Spend</div>
+          <div class="text-2xl font-black text-slate-900 mt-1">$631.62</div>
+          <div class="text-xs text-slate-500 mt-1">Per Account ARPU</div>
+        </div>
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Overall Churn Rate</div>
+          <div class="text-2xl font-black text-rose-600 mt-1">56.71%</div>
+          <div class="text-xs text-rose-600 mt-1 font-medium">249,999 Churned Accounts</div>
+        </div>
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Average Tenure</div>
+          <div class="text-2xl font-black text-slate-900 mt-1">31.3 Mos</div>
+          <div class="text-xs text-slate-500 mt-1">Median: 32.0 Months</div>
+        </div>
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Average Usage Frequency</div>
+          <div class="text-2xl font-black text-slate-900 mt-1">15.8</div>
+          <div class="text-xs text-slate-500 mt-1">Sessions per Month</div>
+        </div>
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Average Support Calls</div>
+          <div class="text-2xl font-black text-amber-600 mt-1">3.60</div>
+          <div class="text-xs text-slate-500 mt-1">Critical threshold: 5.0</div>
+        </div>
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Average Payment Delay</div>
+          <div class="text-2xl font-black text-slate-900 mt-1">13.0 Days</div>
+          <div class="text-xs text-slate-500 mt-1">Billing Cycle: 30 Days</div>
+        </div>
+      </div>
+
+      <!-- Executive Visual Breakdowns -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Breakdown: Subscription Type -->
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+          <h3 class="font-bold text-slate-900 text-sm mb-1">Performance by Subscription Tier</h3>
+          <p class="text-xs text-slate-500 mb-4">Volume, average spend, and churn rate across Basic, Standard, and Premium.</p>
+          <div class="h-64">
+            <canvas id="chartSubscription"></canvas>
+          </div>
+        </div>
+
+        <!-- Breakdown: Contract Length -->
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+          <h3 class="font-bold text-slate-900 text-sm mb-1">Contract Length Churn Vulnerability</h3>
+          <p class="text-xs text-slate-500 mb-4">Striking divergence: Monthly contracts display 100% churn vs 46% on Annual/Quarterly.</p>
+          <div class="h-64">
+            <canvas id="chartContract"></canvas>
+          </div>
+        </div>
+
+        <!-- Breakdown: Gender & Demographics -->
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+          <h3 class="font-bold text-slate-900 text-sm mb-1">Customer Gender & Spend Distribution</h3>
+          <p class="text-xs text-slate-500 mb-4">Evenly balanced demographic split with nearly identical average spend ($631.7 vs $631.5).</p>
+          <div class="h-64">
+            <canvas id="chartGender"></canvas>
+          </div>
+        </div>
+
+        <!-- Breakdown: Age Groups -->
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+          <h3 class="font-bold text-slate-900 text-sm mb-1">Age Group Customer Distribution</h3>
+          <p class="text-xs text-slate-500 mb-4">Balanced cohort distribution from 18-30 through 60+ seniors.</p>
+          <div class="h-64">
+            <canvas id="chartAgeGroup"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 2: CUSTOMER BEHAVIOR -->
+    <!-- ========================================================================= -->
+    <div id="tab-behavior" class="tab-content hidden space-y-6">
+      <div>
+        <h2 class="text-xl font-bold text-slate-900">Customer Behavioral Dynamics</h2>
+        <p class="text-sm text-slate-500">Multivariate analysis of usage intensity, tenure maturation, support friction, and payment arrears.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Support Calls vs Churn Rate -->
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+          <h3 class="font-bold text-slate-900 text-sm mb-1">Support Call Escalation Curve</h3>
+          <p class="text-xs text-slate-500 mb-4">Empirical churn rate by number of support calls: catastrophic leap at 5+ calls.</p>
+          <div class="h-64">
+            <canvas id="chartSupportFriction"></canvas>
+          </div>
+        </div>
+
+        <!-- Payment Delay vs Churn -->
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+          <h3 class="font-bold text-slate-900 text-sm mb-1">Payment Delay Tiers & Customer Volume</h3>
+          <p class="text-xs text-slate-500 mb-4">Distribution across 5-day payment delay intervals.</p>
+          <div class="h-64">
+            <canvas id="chartPaymentDelayTiers"></canvas>
+          </div>
+        </div>
+
+        <!-- Usage Frequency vs Total Spend -->
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+          <h3 class="font-bold text-slate-900 text-sm mb-1">Usage Frequency by Subscription Tier</h3>
+          <p class="text-xs text-slate-500 mb-4">Average monthly usage sessions across subscription tiers.</p>
+          <div class="h-64">
+            <canvas id="chartUsageBySub"></canvas>
+          </div>
+        </div>
+
+        <!-- Total Spend by Contract Length -->
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+          <h3 class="font-bold text-slate-900 text-sm mb-1">Average Total Spend by Contract Length</h3>
+          <p class="text-xs text-slate-500 mb-4">Annual contracts yield $651.70 vs $550.62 for short-term Monthly accounts.</p>
+          <div class="h-64">
+            <canvas id="chartSpendByContract"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 3: CUSTOMER SEGMENTATION & CHURN RISK -->
+    <!-- ========================================================================= -->
+    <div id="tab-segmentation" class="tab-content hidden space-y-6">
+      <div>
+        <h2 class="text-xl font-bold text-slate-900">K-Means Customer Segmentation (K=4)</h2>
+        <p class="text-sm text-slate-500">Unsupervised behavioral clustering on Tenure, Usage, Support Calls, Payment Delay, and Spend.</p>
+      </div>
+
+      <!-- Cluster Distribution & Churn Rate -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm col-span-1">
+          <h3 class="font-bold text-slate-900 text-sm mb-1">Cluster Share (% of Base)</h3>
+          <p class="text-xs text-slate-500 mb-4">Evenly balanced operational segments.</p>
+          <div class="h-64">
+            <canvas id="chartClusterShare"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm col-span-2">
+          <h3 class="font-bold text-slate-900 text-sm mb-1">Cluster Churn Rate & Support Calls Comparison</h3>
+          <p class="text-xs text-slate-500 mb-4">Cluster 2 isolates high friction (7.04 calls) and 99.74% churn.</p>
+          <div class="h-64">
+            <canvas id="chartClusterChurnCalls"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cluster Profile Master Table -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 bg-slate-50 flex justify-between items-center">
+          <h3 class="font-bold text-slate-900 text-sm">Cluster Behavioral Benchmark Profile</h3>
+          <span class="text-xs text-slate-500 font-mono">K-Means Model • StandardScaler • 4 Clusters</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-left text-sm text-slate-600">
+            <thead class="bg-slate-100 text-xs font-semibold text-slate-700 uppercase tracking-wider">
+              <tr>
+                <th class="px-6 py-3">Cluster</th>
+                <th class="px-6 py-3">Segment Name</th>
+                <th class="px-6 py-3 text-right">Customers</th>
+                <th class="px-6 py-3 text-right">Share (%)</th>
+                <th class="px-6 py-3 text-right">Avg Tenure</th>
+                <th class="px-6 py-3 text-right">Avg Usage</th>
+                <th class="px-6 py-3 text-right">Avg Calls</th>
+                <th class="px-6 py-3 text-right">Avg Delay</th>
+                <th class="px-6 py-3 text-right">Avg Spend</th>
+                <th class="px-6 py-3 text-right">Churn Rate</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr class="hover:bg-slate-50">
+                <td class="px-6 py-4 font-mono font-bold text-blue-600">0</td>
+                <td class="px-6 py-4 font-medium text-slate-900">Early-Tenure Mainstream</td>
+                <td class="px-6 py-4 text-right font-mono">119,149</td>
+                <td class="px-6 py-4 text-right">27.03%</td>
+                <td class="px-6 py-4 text-right">12.69 mos</td>
+                <td class="px-6 py-4 text-right">16.98</td>
+                <td class="px-6 py-4 text-right text-emerald-600 font-bold">2.34</td>
+                <td class="px-6 py-4 text-right">11.06 days</td>
+                <td class="px-6 py-4 text-right font-bold text-slate-900">$710.84</td>
+                <td class="px-6 py-4 text-right font-semibold text-emerald-600">41.75%</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="px-6 py-4 font-mono font-bold text-indigo-600">1</td>
+                <td class="px-6 py-4 font-medium text-slate-900">High-Engagement Power Users</td>
+                <td class="px-6 py-4 text-right font-mono">102,254</td>
+                <td class="px-6 py-4 text-right">23.20%</td>
+                <td class="px-6 py-4 text-right">43.46 mos</td>
+                <td class="px-6 py-4 text-right text-indigo-600 font-bold">23.69</td>
+                <td class="px-6 py-4 text-right text-emerald-600 font-bold">2.44</td>
+                <td class="px-6 py-4 text-right">11.15 days</td>
+                <td class="px-6 py-4 text-right font-bold text-slate-900">$702.85</td>
+                <td class="px-6 py-4 text-right font-semibold text-emerald-600">40.59%</td>
+              </tr>
+              <tr class="hover:bg-rose-50/50 bg-rose-50/30">
+                <td class="px-6 py-4 font-mono font-bold text-rose-600">2</td>
+                <td class="px-6 py-4 font-medium text-rose-900">High-Friction Distress / Churn Risk</td>
+                <td class="px-6 py-4 text-right font-mono text-rose-900">114,610</td>
+                <td class="px-6 py-4 text-right text-rose-900">26.00%</td>
+                <td class="px-6 py-4 text-right text-rose-900">29.07 mos</td>
+                <td class="px-6 py-4 text-right text-rose-900">15.24</td>
+                <td class="px-6 py-4 text-right text-rose-600 font-black">7.04</td>
+                <td class="px-6 py-4 text-right text-rose-600 font-bold">18.18 days</td>
+                <td class="px-6 py-4 text-right text-rose-900 font-bold">$420.98</td>
+                <td class="px-6 py-4 text-right font-black text-rose-600">99.74%</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="px-6 py-4 font-mono font-bold text-amber-600">3</td>
+                <td class="px-6 py-4 font-medium text-slate-900">Loyal Low-Usage Casuals</td>
+                <td class="px-6 py-4 text-right font-mono">104,819</td>
+                <td class="px-6 py-4 text-right">23.78%</td>
+                <td class="px-6 py-4 text-right">42.84 mos</td>
+                <td class="px-6 py-4 text-right text-amber-600 font-bold">7.40</td>
+                <td class="px-6 py-4 text-right text-emerald-600 font-bold">2.43</td>
+                <td class="px-6 py-4 text-right">11.20 days</td>
+                <td class="px-6 py-4 text-right font-bold text-slate-900">$702.38</td>
+                <td class="px-6 py-4 text-right font-semibold text-emerald-600">42.39%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Top At-Risk VIP Customer Sample -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 bg-slate-50 flex justify-between items-center">
+          <div>
+            <h3 class="font-bold text-slate-900 text-sm">Top Spender High-Risk Accounts (Targeted Outreach List)</h3>
+            <p class="text-xs text-slate-500">Accounts with $1,000 maximum lifetime spend at immediate risk of leaving.</p>
+          </div>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-800">
+            Immediate Intervention Required
+          </span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-left text-sm text-slate-600">
+            <thead class="bg-slate-100 text-xs font-semibold text-slate-700 uppercase tracking-wider">
+              <tr>
+                <th class="px-6 py-3">Customer ID</th>
+                <th class="px-6 py-3">Demographics</th>
+                <th class="px-6 py-3">Subscription</th>
+                <th class="px-6 py-3">Contract</th>
+                <th class="px-6 py-3 text-right">Total Spend</th>
+                <th class="px-6 py-3 text-right">Support Calls</th>
+                <th class="px-6 py-3 text-right">Payment Delay</th>
+                <th class="px-6 py-3 text-right">Churn Prob</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 font-mono text-xs">
+              <tr class="hover:bg-slate-50">
+                <td class="px-6 py-3 font-bold text-slate-900">#5598</td>
+                <td class="px-6 py-3 font-sans">32 yr Female</td>
+                <td class="px-6 py-3 font-sans">Standard</td>
+                <td class="px-6 py-3 font-sans">Quarterly</td>
+                <td class="px-6 py-3 text-right font-bold text-emerald-600">$1,000.00</td>
+                <td class="px-6 py-3 text-right text-rose-600 font-bold">8 calls</td>
+                <td class="px-6 py-3 text-right">11 days</td>
+                <td class="px-6 py-3 text-right text-rose-600 font-bold">100.0%</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="px-6 py-3 font-bold text-slate-900">#7813</td>
+                <td class="px-6 py-3 font-sans">43 yr Male</td>
+                <td class="px-6 py-3 font-sans">Premium</td>
+                <td class="px-6 py-3 font-sans text-rose-600 font-bold">Monthly</td>
+                <td class="px-6 py-3 text-right font-bold text-emerald-600">$1,000.00</td>
+                <td class="px-6 py-3 text-right text-rose-600 font-bold">5 calls</td>
+                <td class="px-6 py-3 text-right text-rose-600 font-bold">26 days</td>
+                <td class="px-6 py-3 text-right text-rose-600 font-bold">100.0%</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="px-6 py-3 font-bold text-slate-900">#9860</td>
+                <td class="px-6 py-3 font-sans">65 yr Male</td>
+                <td class="px-6 py-3 font-sans">Premium</td>
+                <td class="px-6 py-3 font-sans text-rose-600 font-bold">Monthly</td>
+                <td class="px-6 py-3 text-right font-bold text-emerald-600">$1,000.00</td>
+                <td class="px-6 py-3 text-right">3 calls</td>
+                <td class="px-6 py-3 text-right">6 days</td>
+                <td class="px-6 py-3 text-right text-rose-600 font-bold">100.0%</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="px-6 py-3 font-bold text-slate-900">#11846</td>
+                <td class="px-6 py-3 font-sans">46 yr Male</td>
+                <td class="px-6 py-3 font-sans">Basic</td>
+                <td class="px-6 py-3 font-sans text-rose-600 font-bold">Monthly</td>
+                <td class="px-6 py-3 text-right font-bold text-emerald-600">$1,000.00</td>
+                <td class="px-6 py-3 text-right text-rose-600 font-bold">7 calls</td>
+                <td class="px-6 py-3 text-right">18 days</td>
+                <td class="px-6 py-3 text-right text-rose-600 font-bold">100.0%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 4: MACHINE LEARNING MODELS -->
+    <!-- ========================================================================= -->
+    <div id="tab-models" class="tab-content hidden space-y-6">
+      <div>
+        <h2 class="text-xl font-bold text-slate-900">Supervised Churn Prediction Models</h2>
+        <p class="text-sm text-slate-500">Rigorous test-set evaluation (88,167 held-out customers, 80/20 stratified split).</p>
+      </div>
+
+      <!-- Model Comparison Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Logistic Regression -->
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">1. Logistic Regression (Pipeline)</h3>
+              <p class="text-xs text-slate-500">StandardScaler + OneHotEncoder + L-BFGS Solver</p>
+            </div>
+            <span class="px-2.5 py-1 rounded bg-blue-50 text-blue-700 font-mono text-xs font-semibold">Linear Baseline</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 my-4">
+            <div class="bg-slate-50 p-3 rounded-lg text-center">
+              <div class="text-xs text-slate-500">Test Accuracy</div>
+              <div class="text-xl font-black text-slate-900">89.34%</div>
+            </div>
+            <div class="bg-slate-50 p-3 rounded-lg text-center">
+              <div class="text-xs text-slate-500">ROC-AUC</div>
+              <div class="text-xl font-black text-blue-600">0.9590</div>
+            </div>
+            <div class="bg-slate-50 p-3 rounded-lg text-center">
+              <div class="text-xs text-slate-500">F1 Score</div>
+              <div class="text-xl font-black text-slate-900">90.40%</div>
+            </div>
+          </div>
+
+          <div class="border-t border-slate-100 pt-3 text-xs text-slate-600 space-y-1">
+            <div class="flex justify-between"><span>Precision:</span><span class="font-bold">92.34%</span></div>
+            <div class="flex justify-between"><span>Recall:</span><span class="font-bold">88.54%</span></div>
+            <div class="flex justify-between"><span>Confusion Matrix:</span><span class="font-mono">TN: 34,494 | FP: 3,673 | FN: 5,730 | TP: 44,270</span></div>
+          </div>
+        </div>
+
+        <!-- XGBoost -->
+        <div class="bg-white p-6 rounded-xl border-2 border-emerald-500 shadow-sm relative overflow-hidden">
+          <div class="absolute top-0 right-0 bg-emerald-500 text-white text-[10px] uppercase font-bold px-3 py-0.5 rounded-bl">
+            Current Scoring Model
+          </div>
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">2. XGBoost Classifier</h3>
+              <p class="text-xs text-slate-500">300 Boosting Rounds • Max Depth 5 • Learning Rate 0.05</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 my-4">
+            <div class="bg-emerald-50 p-3 rounded-lg text-center border border-emerald-100">
+              <div class="text-xs text-emerald-800 font-semibold">Test Accuracy</div>
+              <div class="text-sm font-bold text-emerald-700">Run pipeline</div>
+            </div>
+            <div class="bg-emerald-50 p-3 rounded-lg text-center border border-emerald-100">
+              <div class="text-xs text-emerald-800 font-semibold">ROC-AUC</div>
+              <div class="text-sm font-bold text-emerald-700">To regenerate</div>
+            </div>
+            <div class="bg-emerald-50 p-3 rounded-lg text-center border border-emerald-100">
+              <div class="text-xs text-emerald-800 font-semibold">F1 Score</div>
+              <div class="text-sm font-bold text-emerald-700">To regenerate</div>
+            </div>
+          </div>
+
+          <div class="border-t border-slate-100 pt-3 text-xs text-slate-600 space-y-1">
+            <div class="flex justify-between"><span>Precision:</span><span class="font-bold">Regenerate</span></div>
+            <div class="flex justify-between"><span>Recall:</span><span class="font-bold">Regenerate</span></div>
+            <div class="flex justify-between"><span>Confusion Matrix:</span><span class="font-mono">See outputs/model_evaluation_summary.json after rerunning</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature Importance Ranking -->
+      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+        <h3 class="font-bold text-slate-900 text-sm mb-1">XGBoost Feature Importance Weights</h3>
+        <p class="text-xs text-slate-500 mb-4">Top predictors driving churn classification decisions.</p>
+        <div class="h-64">
+          <canvas id="chartFeatureImportances"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 5: SQL ANALYTICS SUITE -->
+    <!-- ========================================================================= -->
+    <div id="tab-sql" class="tab-content hidden space-y-6">
+      <div>
+        <h2 class="text-xl font-bold text-slate-900">Relational SQL Analytics Engine</h2>
+        <p class="text-sm text-slate-500">Live indexed queries executed against SQLite database <code>data/customer_churn.db</code>.</p>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+        <h3 class="font-bold text-slate-900 text-sm">Pre-Compiled Business Queries</h3>
+        <div class="space-y-4 text-xs font-mono">
+          <div class="bg-slate-900 text-slate-100 p-4 rounded-lg">
+            <span class="text-slate-400">-- 1. Contract Vulnerability Query</span><br/>
+            SELECT "Contract Length", COUNT(*) AS customers, ROUND(AVG("Support Calls"), 2) AS avg_calls, ROUND(AVG("Churn") * 100.0, 2) AS churn_rate_pct<br/>
+            FROM customers GROUP BY "Contract Length" ORDER BY churn_rate_pct DESC;
+          </div>
+          <div class="bg-slate-900 text-slate-100 p-4 rounded-lg">
+            <span class="text-slate-400">-- 2. High-Risk Exposure Query</span><br/>
+            SELECT "risk_category", COUNT(*) AS customer_count, ROUND(SUM("Total Spend"), 2) AS revenue_exposed, ROUND(AVG("Churn") * 100.0, 2) AS actual_churn_rate_pct<br/>
+            FROM customers GROUP BY "risk_category";
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Interactive JavaScript Logic & Chart.js Configs -->
+  <script>
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(el => {
+        el.classList.remove('active', 'border-blue-600', 'text-blue-600', 'font-medium');
+        el.classList.add('border-transparent', 'text-slate-500');
+      });
+
+      document.getElementById(tabId).classList.remove('hidden');
+      const activeBtn = document.getElementById('btn-' + tabId);
+      activeBtn.classList.add('active', 'border-blue-600', 'text-blue-600', 'font-medium');
+      activeBtn.classList.remove('border-transparent', 'text-slate-500');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      // 1. Subscription Chart
+      new Chart(document.getElementById('chartSubscription'), {
+        type: 'bar',
+        data: {
+          labels: ['Standard', 'Premium', 'Basic'],
+          datasets: [
+            { label: 'Avg Spend ($)', data: [633.13, 632.93, 628.67], backgroundColor: '#3b82f6', yAxisID: 'y' },
+            { label: 'Churn Rate (%)', data: [56.07, 55.94, 58.18], backgroundColor: '#f43f5e', yAxisID: 'y1' }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: { beginAtZero: false, min: 600, title: { display: true, text: 'Spend ($)' } },
+            y1: { beginAtZero: false, min: 40, max: 70, position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: 'Churn %' } }
+          }
+        }
+      });
+
+      // 2. Contract Chart
+      new Chart(document.getElementById('chartContract'), {
+        type: 'bar',
+        data: {
+          labels: ['Monthly', 'Annual', 'Quarterly'],
+          datasets: [
+            { label: 'Churn Rate (%)', data: [100.0, 46.08, 46.03], backgroundColor: ['#e11d48', '#10b981', '#10b981'] }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { beginAtZero: true, max: 100, title: { display: true, text: 'Churn %' } } }
+        }
+      });
+
+      // 3. Gender Chart
+      new Chart(document.getElementById('chartGender'), {
+        type: 'doughnut',
+        data: {
+          labels: ['Female (232,042)', 'Male (208,790)'],
+          datasets: [{ data: [232042, 208790], backgroundColor: ['#ec4899', '#3b82f6'] }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+
+      // 4. Age Group Chart
+      new Chart(document.getElementById('chartAgeGroup'), {
+        type: 'bar',
+        data: {
+          labels: ['18-30', '31-45', '46-60', '60+'],
+          datasets: [{ label: 'Customer Count', data: [122878, 143521, 137452, 36981], backgroundColor: '#6366f1' }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+
+      // 5. Support Calls vs Churn
+      new Chart(document.getElementById('chartSupportFriction'), {
+        type: 'line',
+        data: {
+          labels: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10'],
+          datasets: [{
+            label: 'Churn Rate (%)',
+            data: [30.28, 30.36, 31.55, 41.64, 58.50, 94.71, 100.0, 100.0, 100.0, 100.0, 100.0],
+            borderColor: '#e11d48',
+            backgroundColor: 'rgba(225, 29, 72, 0.1)',
+            fill: true,
+            tension: 0.3,
+            pointRadius: 5
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { beginAtZero: true, max: 105, title: { display: true, text: 'Churn %' } } }
+        }
+      });
+
+      // 6. Payment Delay Tiers
+      new Chart(document.getElementById('chartPaymentDelayTiers'), {
+        type: 'bar',
+        data: {
+          labels: ['0-5 Days', '6-10 Days', '11-15 Days', '16-20 Days', '21-25 Days', '26-30 Days'],
+          datasets: [{ label: 'Customer Count', data: [84550, 84793, 85571, 84984, 42134, 41896], backgroundColor: '#0284c7' }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+
+      // 7. Usage by Subscription
+      new Chart(document.getElementById('chartUsageBySub'), {
+        type: 'bar',
+        data: {
+          labels: ['Basic', 'Standard', 'Premium'],
+          datasets: [{ label: 'Avg Monthly Sessions', data: [15.81, 15.80, 15.81], backgroundColor: '#8b5cf6' }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { beginAtZero: false, min: 14, max: 18 } }
+        }
+      });
+
+      // 8. Spend by Contract
+      new Chart(document.getElementById('chartSpendByContract'), {
+        type: 'bar',
+        data: {
+          labels: ['Monthly', 'Quarterly', 'Annual'],
+          datasets: [{ label: 'Avg Total Spend ($)', data: [550.62, 651.43, 651.70], backgroundColor: '#0d9488' }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { beginAtZero: false, min: 500, max: 700 } }
+        }
+      });
+
+      // 9. Cluster Share Donut
+      new Chart(document.getElementById('chartClusterShare'), {
+        type: 'doughnut',
+        data: {
+          labels: ['0: Early-Tenure (27.0%)', '1: Power Users (23.2%)', '2: Distress/Churn (26.0%)', '3: Casuals (23.8%)'],
+          datasets: [{ data: [119149, 102254, 114610, 104819], backgroundColor: ['#3b82f6', '#6366f1', '#f43f5e', '#f59e0b'] }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+
+      // 10. Cluster Churn & Calls
+      new Chart(document.getElementById('chartClusterChurnCalls'), {
+        type: 'bar',
+        data: {
+          labels: ['Cluster 0 (Early)', 'Cluster 1 (Power)', 'Cluster 2 (Distress)', 'Cluster 3 (Casual)'],
+          datasets: [
+            { label: 'Avg Support Calls', data: [2.34, 2.44, 7.04, 2.43], backgroundColor: '#3b82f6', yAxisID: 'y' },
+            { label: 'Churn Rate (%)', data: [41.75, 40.59, 99.74, 42.39], backgroundColor: '#f43f5e', yAxisID: 'y1' }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: { beginAtZero: true, max: 8, title: { display: true, text: 'Support Calls' } },
+            y1: { beginAtZero: true, max: 110, position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: 'Churn %' } }
+          }
+        }
+      });
+
+      // 11. Feature Importances
+      new Chart(document.getElementById('chartFeatureImportances'), {
+        type: 'bar',
+        data: {
+          labels: ['Run the pipeline to refresh feature importance'],
+          datasets: [{ label: 'XGBoost Feature Importance', data: [0], backgroundColor: '#10b981' }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { x: { beginAtZero: true, max: 0.35 } }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
