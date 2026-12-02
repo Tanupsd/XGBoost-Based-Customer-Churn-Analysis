@@ -2,7 +2,7 @@
 
 An end-to-end customer analytics project covering data cleaning, behavioral feature engineering, K-Means segmentation, XGBoost churn prediction, SQL analytics, and interactive business intelligence. It ships as a **Streamlit web app** with a live churn prediction page and an analytics dashboard. Built on the Kaggle [Customer Churn Dataset](https://www.kaggle.com/datasets/muhammadshahidazeem/customer-churn-dataset) by `muhammadshahidazeem`.
 
-**Live app:** *add your Streamlit Community Cloud URL here after deploying (see [Deployment](#deployment))*
+**Live app:** https://xgboost-based-customer-churn-analysis-cbkjt5d5gzdg2v8j3gers3.streamlit.app/
 
 ---
 
